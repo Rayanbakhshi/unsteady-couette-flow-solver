@@ -1,21 +1,16 @@
-"""Unsteady Couette flow solved with implicit and Crank-Nicolson schemes."""
-
 import math
-
 import matplotlib.pyplot as plt
 import numpy as np
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, Side
-
 
 nu = 1.0
 H = 1.0
 alpha = 0.5
 total_time = 0.1
 
-
 def get_inputs():
-    """Read and validate dt, dz, and the method."""
+    """Read dt, dz, and the method."""
     while True:
         try:
             dt = float(input("Enter dt (s): "))
@@ -56,7 +51,6 @@ def get_inputs():
 
     method_name = "Implicit" if method_choice == 1 else "Semi-Implicit (Crank-Nicolson)"
     return dt, dz, method_choice, method_name
-
 
 def thomas(A, B, C, D):
     """Solve a tridiagonal system using the given P/Q forward-backward formulas."""
